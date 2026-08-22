@@ -55,15 +55,15 @@ export class AuthService {
     }
   }
 
-  async currentUser() {
-    try {
-      const result = await this.account.get();
-      return result;
-    } catch (error) {
-      console.error("Error getting current user", error);
-      throw error;
+  async getCurrentUser() {
+        try {
+            return await this.account.get();
+        } catch (error) {
+            console.log("Error fetching current user", error);
+        }
+
+        return null;
     }
-  }
 }
 
 export const auth = new AuthService();
